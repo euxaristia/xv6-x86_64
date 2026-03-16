@@ -227,6 +227,7 @@ UPROGS := \
 	echo \
 	forktest \
 	grep \
+	help \
 	init \
 	kill \
 	ln \
