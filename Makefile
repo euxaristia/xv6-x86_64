@@ -90,6 +90,7 @@ CFLAGS += -g -Wall -MD -fno-omit-frame-pointer
 CFLAGS += -ffreestanding -fno-common -nostdlib -Iinclude -gdwarf-2 $(XFLAGS) $(OPT)
 CFLAGS += $(call cc-option, -fno-stack-protector, "")
 CFLAGS += $(call cc-option, -fno-stack-protector-all, "")
+CFLAGS += $(call cc-option, -Wno-infinite-recursion, "")
 ASFLAGS = -gdwarf-2 -Wa,-divide -Iinclude $(XFLAGS)
 
 xv6.img: $(OUT)/bootblock $(OUT)/kernel.elf fs.img
@@ -222,6 +223,7 @@ out/opfs: tools/opfs.c tools/libfs.c
 UPROGS := \
 	cat \
 	chmod \
+	clear \
 	echo \
 	forktest \
 	grep \
@@ -280,7 +282,7 @@ qemu-memfs: xv6memfs.img
 
 qemu-nox: fs.img xv6.img
 	@echo Ctrl+a h for help
-	$(QEMU) -nographic $(QEMUOPTS)
+	$(QEMU) -nographic -serial mon:stdio $(QEMUOPTS)
 
 .gdbinit: tools/gdbinit.tmpl
 	sed "s/localhost:1234/localhost:$(GDBPORT)/" < $^ > $@
