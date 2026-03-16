@@ -22,7 +22,7 @@ struct superblock {
   uint nlog;         // Number of log blocks
 };
 
-#define NDIRECT 10
+#define NDIRECT 58
 #define NINDIRECT (BSIZE / sizeof(uint))
 #define MAXFILE (NDIRECT + NINDIRECT)
 

@@ -152,7 +152,10 @@ cgaputc(int c)
 
   if(c == '\n')
     pos += 80 - pos%80;
-  else if(c == BACKSPACE){
+  else if(c == 0x0C){  // Form Feed (Clear Screen)
+    memset(crt, 0, sizeof(crt[0])*24*80);
+    pos = 0;
+  } else if(c == BACKSPACE){
     if(pos > 0) --pos;
   } else
     crt[pos++] = (c&0xff) | 0x0700;  // black on white
